@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三种想象 · 逐帧放映室</title>
+<style>
+*{box-sizing:border-box}
+body{background:#11131b;color:#fff8eb;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{width:min(1040px,94%);margin:3vh auto}
+h1{font-size:clamp(25px,4vw,40px);margin:0}p{margin:.4em 0 1em;color:#c6cad8}
+nav,footer{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+button{font:inherit;padding:.45em .85em;border-radius:7px;border:1px solid #57596a;background:#202333;color:inherit;cursor:pointer}
+button[aria-pressed=true],#toggle{background:#ffda89;color:#161821;border-color:transparent}
+button:hover{border-color:white}
+canvas{width:100%;display:block;background:#000;margin:1em 0;border-radius:8px}
+input{flex:1;min-width:100px;accent-color:#ffda89}output{font-variant-numeric:tabular-nums}
+a{color:#ffda89}small{display:block;margin:1em 0;color:#c6cad8}
+</style>
+<main>
+<h1>三种想象</h1>
+<p>Kimi K3.2 Flash 提案与分镜　·　Astra 团队导演与编程　·　无声演示</p>
+<nav aria-label="选择短片">
+<button>01　弹错地方</button><button>02　一滴墨的海</button><button>03　种影子</button>
+</nav>
+<canvas width="1280" height="720" aria-label="动画画面"></canvas>
+<footer>
+<button id="toggle">播放</button><button id="back">前一帧</button><button id="next">后一帧</button>
+<input type="range" min="0" value="0" aria-label="帧位置"><output></output>
+</footer>
+<small>24 帧 / 秒　·　切换短片后从首帧开始。实时播放可能跳帧，暂停后可逐帧查看。</small>
+<a href="ideas.txt">首轮题面</a>　<a href="ideas.md">九个提案</a>　<a href="story.txt">二轮题面</a>　<a href="story.md">三组分镜</a>
+</main>
+<script src="film1.js"></script><script>const films=[window.drawFrame]</script>
+<script src="film2.js"></script><script>films.push(window.drawFrame)</script>
+<script src="film3.js"></script>
+<script>
+films.push(window.drawFrame)
+const screenCanvas=document.querySelector('canvas'), ctx=screenCanvas.getContext('2d',{alpha:false})
+const buttons=[...document.querySelectorAll('nav button')], seek=document.querySelector('input')
+const toggle=document.querySelector('#toggle'), clock=document.querySelector('output')
+let current=0, frame=0, start=0, handle=0
+function show(n){
+  frame=Math.max(0,Math.min(Number(seek.max),n))
+  ctx.reset()
+  films[current](ctx,frame/24,screenCanvas.width,screenCanvas.height)
+  seek.value=frame
+  clock.textContent=(frame/24).toFixed(2)+' s　'+(frame+1)+' / '+(Number(seek.max)+1)
+}
+function pause(){
+  cancelAnimationFrame(handle)
+  handle=0
+  toggle.textContent='播放'
+}
+function tick(time){
+  const n=Math.max(0,Math.floor((time-start)*24/1000))
+  if(n!==frame) show(n)
+  if(n>=Number(seek.max)) pause()
+  else handle=requestAnimationFrame(tick)
+}
+toggle.onclick=()=>{
+  if(handle) return pause()
+  if(frame===Number(seek.max)) show(0)
+  start=performance.now()-frame*1000/24
+  toggle.textContent='暂停'
+  handle=requestAnimationFrame(tick)
+}
+function jump(n){pause();show(n)}
+seek.oninput=()=>jump(Number(seek.value))
+document.querySelector('#back').onclick=()=>jump(frame-1)
+document.querySelector('#next').onclick=()=>jump(frame+1)
+buttons.forEach((b,i)=>b.onclick=()=>{
+  current=i
+  buttons.forEach((other,j)=>other.setAttribute('aria-pressed',String(i===j)))
+  seek.max=[16,18,20][i]*24-1
+  jump(0)
+})
+buttons[0].click()
+</script>
+</html>

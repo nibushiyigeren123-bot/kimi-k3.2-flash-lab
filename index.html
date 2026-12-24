@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' file:">
+<title>逐帧比较 · Kimi K3.2 Flash</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10161e;color:#f9f8f2;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:2000px;margin:0 auto;padding:clamp(16px,2.6vw,54px)}
+header,nav,.bar,footer,figcaption,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,figcaption,.row{justify-content:space-between}
+small,a,.sub,footer{color:#b5bdca;font-size:14px}
+h1{font-size:clamp(24px,2.7vw,50px);letter-spacing:-.03em;margin:4px 0 17px}
+b{color:#ffdb6d}nav{margin-bottom:12px}
+button{font:inherit;border:1px solid #455162;background:#18212d;color:inherit;border-radius:8px;padding:8px 15px;cursor:pointer}
+button[aria-current],#play{background:#ffdb6d;color:#141923;border-color:#ffdb6d;font-weight:bold}
+button:hover{border-color:#ffdb6d}
+a:hover{color:#ffdb6d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1vw;margin:16px 0}
+figure{min-width:0;margin:0}
+figcaption{margin:0 0 10px;font-weight:bold;color:#64e5ca}
+figure+figure figcaption{color:#ffb699}
+canvas{display:block;width:100%;background:#080a0d}
+input{width:100%;margin:0 0 14px;accent-color:#ffdb6d;cursor:pointer}
+output{margin-left:auto;font:16px Consolas,monospace;font-variant-numeric:tabular-nums}
+footer{margin-top:20px;border-top:1px solid #33404d;padding-top:16px}
+a{margin-left:8px;text-underline-offset:5px}
+#hint{font-size:clamp(15px,1.3vw,20px);margin:12px 0;color:#f8e7ae}
+#err{color:#ffaf97}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:12px}figcaption{margin-bottom:4px}canvas{max-height:32vh;object-fit:contain}button{padding:5px 9px;font-size:14px}output{font-size:13px}#hint{margin:4px 0}small{font-size:12px}h1{margin:0 0 10px}}
+</style>
+<main>
+<header>
+<div><small><b>Kimi K3.2 Flash</b>　/　前端动画实验</small><h1>同一份分镜，两种实现</h1></div>
+<nav aria-label="选择影片"><button aria-current="true">01 弹错地方</button><button>02 一滴墨的海</button><button>03 种影子</button></nav>
+</header>
+<div class="row"><p id="hint"></p><span><a id="script">查看本题原文</a><a id="answer">首答代码</a><a id="coop">协作代码</a></span></div>
+<div class="grid">
+<figure><figcaption>Kimi 独立首答 <small>一次提交</small></figcaption><canvas width="1920" height="1080" aria-label="Kimi 独立首答"></canvas></figure>
+<figure><figcaption>Astra 团队协作版 <small>Kimi 分镜 · 多轮调整</small></figcaption><canvas width="1920" height="1080" aria-label="Astra 团队协作版"></canvas></figure>
+</div>
+<p role="alert" id="err" hidden></p>
+<input type="range" step="1" min="0" max="383" value="0" aria-label="两侧共用时间轴">
+<div class="bar"><button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><button id="reset">回到开头</button><output></output></div>
+<footer><span>同一时间取样，每秒 24 帧。空格播放或暂停，左右键逐帧。播放卡顿时可暂停拖动。</span><span>两边修改机会不同，画面请自行判断。</span></footer>
+</main>
+<script>const clips=[]</script>
+<script src="frontend/film1.js"></script><script>clips.push(window.drawFrame)</script>
+<script src="creative/film1.js"></script><script>clips.push(window.drawFrame)</script>
+<script src="frontend/film2.js"></script><script>clips.push(window.drawFrame)</script>
+<script src="creative/film2.js"></script><script>clips.push(window.drawFrame)</script>
+<script src="frontend/film3.js"></script><script>clips.push(window.drawFrame)</script>
+<script src="creative/film3.js"></script>
+<script>
+'use strict';
+clips.push(window.drawFrame);
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const panels=$$('canvas').map(c=>c.getContext('2d',{alpha:false,willReadFrequently:true}))
+const range=$('input'), play=$('#play'), tabs=$$('nav button')
+const notes=['红球停住时，小人怎样接过弹性？','鱼尾掠过，墨枝会让路吗？','留意狗尾落下的纸屑和最后的钥匙。']
+let id=0,f=0,raf=0,origin=0
+function pause(){cancelAnimationFrame(raf);raf=0;play.textContent='播放'}
+function paint(index){
+ f=Math.max(0,Math.min(+range.max,index))
+ try {
+  panels.forEach((c,k)=>{c.reset();c.save();clips[2*id+k](c,f/24,1920,1080);c.restore()})
+  range.value=f
+  $('output').textContent=(f/24).toFixed(2)+' s　'+(f+1)+' / '+(+range.max+1)+' 帧'
+  $('#err').hidden=true
+  return true
+ }catch(e){pause();$('#err').hidden=false;$('#err').textContent='绘制失败，请完整解压后用新版 Chrome 或 Edge 打开。'+e.message;return false}
+}
+function jump(n){pause();paint(n)}
+function change(k){
+ id=k;range.max=[384,432,480][id]-1
+ tabs.forEach((b,i)=>{if(i===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})
+ $('#hint').textContent=notes[id]
+ $('#script').href='frontend/film'+(id+1)+'.txt'
+ $('#answer').href='frontend/film'+(id+1)+'.js'
+ $('#coop').href='creative/film'+(id+1)+'.js'
+ jump(0)
+}
+function tick(){
+ const n=Math.floor((performance.now()-origin)*.024)
+ if(n!==f&&!paint(n))return
+ if(n>=+range.max)pause()
+ else raf=requestAnimationFrame(tick)
+}
+function toggle(){
+ if(raf)return pause()
+ if(f===+range.max&&!paint(0))return
+ origin=performance.now()-f/.024;play.textContent='暂停';raf=requestAnimationFrame(tick)
+}
+tabs.forEach((b,i)=>b.onclick=()=>change(i))
+range.oninput=()=>jump(+range.value)
+play.onclick=toggle
+$('#prev').onclick=()=>jump(f-1)
+$('#next').onclick=()=>jump(f+1)
+$('#reset').onclick=()=>jump(0)
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(f+(e.key==='ArrowRight'?1:-1))}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+change(0)
+</script>
+</html>

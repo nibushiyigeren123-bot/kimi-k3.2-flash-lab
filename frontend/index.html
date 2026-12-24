@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'">
+<title>三道动画题 · Kimi K3.2 Flash</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14161c;color:#edece9;font:16px system-ui,sans-serif}main{max-width:min(1280px,calc(169vh - 260px));min-width:min(340px,100%);margin:auto;padding:20px}nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}small{color:#a3abbc;margin-right:auto}a,button{color:inherit;padding:7px 12px;border:1px solid #414654;background:#20242d;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer}a[aria-current],a:hover,button:hover{background:#ffda90;color:#16171b}canvas{width:100%;display:block;background:#000;margin:16px 0}input{width:100%;accent-color:#ffda90;margin:0 0 12px}output{margin-left:auto;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;color:#ffbeaa}
+</style>
+<main>
+<nav><small>KIMI K3.2 FLASH　/　首答回放</small><a href="?1">弹错地方</a><a href="?2">一滴墨的海</a><a href="?3">种影子</a></nav>
+<canvas width="1920" height="1080"></canvas>
+<input aria-label="逐帧定位" type="range" min="0" value="0">
+<footer><button id="play">播放</button><button id="back">上一帧</button><button id="next">下一帧</button><output></output></footer>
+<pre role="alert"></pre>
+</main>
+<script>
+(()=>{
+ const el=s=>document.querySelector(s),id=['?1','?2','?3'].indexOf(location.search)+1||1,
+ last=[0,16,18,20][id]*24-1, slider=el('input'),ctx=el('canvas').getContext('2d',{alpha:false,willReadFrequently:true}),
+ play=el('#play'),src=document.createElement('script');
+ document.querySelectorAll('a')[id-1].setAttribute('aria-current','page');
+ let timer=0,start=0,f=0;
+ slider.max=last;
+ function stop(){cancelAnimationFrame(timer);timer=0;play.textContent='播放'}
+ function fail(e){stop();el('pre').textContent='第 '+(f+1)+' 帧 · '+e}
+ function draw(n){
+   f=Math.max(0,Math.min(n,last));slider.value=f;
+   el('output').textContent=(f/24).toFixed(3)+' s　'+(f+1)+' / '+(last+1);
+   try{ctx.reset();ctx.save();window.drawFrame(ctx,f/24,1920,1080);ctx.restore();el('pre').textContent='';return true}
+   catch(e){fail(e);return false}
+ }
+ function tick(){const n=Math.floor((performance.now()-start)*.024);if(n!==f&&!draw(n))return;if(n>=last)stop();else timer=requestAnimationFrame(tick)}
+ src.onerror=()=>fail('无法载入当前答卷');
+ src.onload=()=>{
+   draw(0);
+   play.onclick=()=>{if(timer)return stop();if(f===last&&!draw(0))return;start=performance.now()-f*1000/24;play.textContent='暂停';tick()};
+   slider.oninput=()=>{stop();draw(+slider.value)};
+   el('#back').onclick=()=>{stop();draw(f-1)};
+   el('#next').onclick=()=>{stop();draw(f+1)};
+ };
+ src.src='film'+id+'.js';document.head.append(src)
+})();
+</script>
+</html>

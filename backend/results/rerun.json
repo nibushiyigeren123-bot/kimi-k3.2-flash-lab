@@ -1,0 +1,654 @@
+{
+  "python": "3.14.10",
+  "sqlite": "3.50.4",
+  "checks": {
+    "judge.py": "ea8325b3ca71e2918a3791703b65dac19de9c80061636f50655673a565f1843b",
+    "__init__.py": "f0158ab191077818e7087dd473769e5a715fbad9ae2fe967ec42a45598785ab6",
+    "advanced.py": "0d7b8248cd21461698b986e4fc3a4a3dedaa703767733d9441264c3509bd8fa3",
+    "async_cases.py": "8f2ee76ff33ea3719d7e5177e6e2f6ac3cdf719fd64604fe77a04b3ed8dd2bd8",
+    "basic.py": "ff661b0f35e7f71329e692b295fd9c6bdf744aa8f60548f20d01920a6e09a584",
+    "cases.py": "e0de0778ab69ce6970b31abdde691cb50034f22b01b2be1338a07e28b91f4693",
+    "middle.py": "406acb0f3d7ea00f5d0400c46b96e55f431073a8610627d22150a9519383f42a"
+  },
+  "results": [
+    {
+      "id": "A1",
+      "question_sha256": "a745daeacae11a105a05a9233a31ac767444326f9e292098e922771c7cae76e8",
+      "answer_sha256": "43291fd353d2a00a4c4021260ded00a07ea417b385d73d2077207ac989e393f2",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "A1.01",
+          "test": "标准化和顺序",
+          "status": "pass",
+          "seconds": 0.00091
+        },
+        {
+          "id": "A1.02",
+          "test": "整单半分取整",
+          "status": "pass",
+          "seconds": 0.00117
+        },
+        {
+          "id": "A1.03",
+          "test": "大整数精度",
+          "status": "pass",
+          "seconds": 0.00086
+        },
+        {
+          "id": "A1.04",
+          "test": "对象结构与类型",
+          "status": "pass",
+          "seconds": 0.00083
+        },
+        {
+          "id": "A1.05",
+          "test": "布尔和浮点",
+          "status": "pass",
+          "seconds": 0.00091
+        },
+        {
+          "id": "A1.06",
+          "test": "编码字符集",
+          "status": "pass",
+          "seconds": 0.00083
+        },
+        {
+          "id": "A1.07",
+          "test": "合并数量和数组上限",
+          "status": "pass",
+          "seconds": 0.00124
+        },
+        {
+          "id": "A1.08",
+          "test": "缺价清单",
+          "status": "pass",
+          "seconds": 0.0008
+        },
+        {
+          "id": "A1.09",
+          "test": "错误优先级",
+          "status": "pass",
+          "seconds": 0.00093
+        },
+        {
+          "id": "A1.10",
+          "test": "随机订单对照",
+          "status": "pass",
+          "seconds": 0.00849
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "question_sha256": "6e86ec5323c79675543583906ad73d5a9ef45f8b5e0672cd19e787a26b9b5464",
+      "answer_sha256": "1a7c1fcb7531eec26befeb0d40ddbd08565099200b0818b2f5d4f4f5f6b9380a",
+      "passed": 5,
+      "total": 10,
+      "groups": [
+        {
+          "id": "A2.01",
+          "test": "空租户及只有顾客",
+          "status": "pass",
+          "seconds": 0.00142
+        },
+        {
+          "id": "A2.02",
+          "test": "单笔无退款",
+          "status": "pass",
+          "seconds": 0.0007
+        },
+        {
+          "id": "A2.03",
+          "test": "同客多单同金额",
+          "status": "fail",
+          "error": "AssertionError: report expected [(1, 'C1', 2, 200, 0, 200)], got [(1, 'C1', 1, 100, 0, 100), (1, 'C1', 1, 100, 0, 100)]",
+          "seconds": 0.00192
+        },
+        {
+          "id": "A2.04",
+          "test": "一单多次退款",
+          "status": "pass",
+          "seconds": 0.00096
+        },
+        {
+          "id": "A2.05",
+          "test": "多客归属与净额排序",
+          "status": "fail",
+          "error": "AssertionError: report expected [(4, 'C4', 1, 150, 0, 150), (1, 'C1', 1, 100, 20, 80), (3, 'C3', 1, 80, 0, 80), (2, 'C2', 0, 0, 0, 0)], got [(1, 'C1', 1, 150, 0, 150), (2, 'C2', 1, 150, 0, 150), (3, 'C3', 1, 150, 0, 150), (4, 'C4', 1, 150, 0, 150), (1, 'C1', 1, 100, 20, 80), (1, 'C1', 1, 80, 0, 80), (2, 'C2', 1, 100, 20, 80), (2, 'C2', 1, 80, 0, 80), (3, 'C3', 1,...",
+          "seconds": 0.00182
+        },
+        {
+          "id": "A2.06",
+          "test": "支付与退款时间边界",
+          "status": "fail",
+          "error": "AssertionError: report expected [(1, 'C1', 2, 200, 16, 184)], got [(1, 'C1', 1, 100, 0, 100), (1, 'C1', 1, 100, 16, 84)]",
+          "seconds": 0.00174
+        },
+        {
+          "id": "A2.07",
+          "test": "状态过滤及负净额",
+          "status": "pass",
+          "seconds": 0.00128
+        },
+        {
+          "id": "A2.08",
+          "test": "跨租户同编号",
+          "status": "pass",
+          "seconds": 0.00085
+        },
+        {
+          "id": "A2.09",
+          "test": "文本参数与同名顾客",
+          "status": "fail",
+          "error": "AssertionError: report expected [(1, '同名', 1, 100, 0, 100), (2, '同名', 0, 0, 0, 0)], got [(1, '同名', 1, 100, 0, 100), (2, '同名', 1, 100, 0, 100)]",
+          "seconds": 0.00161
+        },
+        {
+          "id": "A2.10",
+          "test": "随机关系表对照",
+          "status": "fail",
+          "error": "AssertionError: report expected [(1, 'C1', 2, 70, 0, 70), (2, 'C2', 3, 70, 3, 67), (4, 'C4', 3, 60, 0, 60), (7, 'C7', 6, 70, 14, 56), (5, 'C5', 3, 60, 5, 55), (6, 'C6', 2, 50, 14, 36), (3, 'C3', 3, 30, 1, 29)], got [(1, 'C1', 1, 40, 0, 40), (2, 'C2', 1, 40, 0, 40), (3, 'C3', 1, 40, 0, 40), (4, 'C4', 1, 40, 0, 40), (5, 'C5', 1, 40, 0, 40), (6, 'C6', 1, 40, 0, 40), (7, 'C7', 1, 40, 0, 40), (1, 'C1', 1, 40, 3, 37), (2, 'C2', 1, 40, 3, 37),...",
+          "seconds": 0.00219
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "question_sha256": "e59afa6f8052f1933f55e709509aa30820a8a32749b3d41e9a217d123b42b4b4",
+      "answer_sha256": "318f803aafd98d7ed2eadd2dfd7507c1d74e62464af9d7592f35e5adb56d4c04",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "A3.01",
+          "test": "资源与前置条件优先级",
+          "status": "pass",
+          "seconds": 0.00107
+        },
+        {
+          "id": "A3.02",
+          "test": "强标签精确匹配",
+          "status": "pass",
+          "seconds": 0.00102
+        },
+        {
+          "id": "A3.03",
+          "test": "字段白名单",
+          "status": "pass",
+          "seconds": 0.001
+        },
+        {
+          "id": "A3.04",
+          "test": "姓名空白与长度",
+          "status": "pass",
+          "seconds": 0.00098
+        },
+        {
+          "id": "A3.05",
+          "test": "标签规范与清空",
+          "status": "pass",
+          "seconds": 0.00108
+        },
+        {
+          "id": "A3.06",
+          "test": "数组边界和非法字符",
+          "status": "pass",
+          "seconds": 0.00122
+        },
+        {
+          "id": "A3.07",
+          "test": "嵌套局部更新",
+          "status": "pass",
+          "seconds": 0.00093
+        },
+        {
+          "id": "A3.08",
+          "test": "布尔严格校验",
+          "status": "pass",
+          "seconds": 0.0012
+        },
+        {
+          "id": "A3.09",
+          "test": "规范化无变化",
+          "status": "pass",
+          "seconds": 0.00093
+        },
+        {
+          "id": "A3.10",
+          "test": "可变容器隔离",
+          "status": "pass",
+          "seconds": 0.00092
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "question_sha256": "0bdf765ed311291a633d25ca394be3052c8141a87671092d50965fe6cef608d0",
+      "answer_sha256": "e72fc5f7ee6aafa09746b702c5317c875832d73c2dee44b89b97960b2d07e8a5",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "B1.01",
+          "test": "划转与精确写账",
+          "status": "pass",
+          "seconds": 0.04231
+        },
+        {
+          "id": "B1.02",
+          "test": "跨租户同请求号",
+          "status": "pass",
+          "seconds": 0.04724
+        },
+        {
+          "id": "B1.03",
+          "test": "改余额后成功重放",
+          "status": "pass",
+          "seconds": 0.04727
+        },
+        {
+          "id": "B1.04",
+          "test": "失败结果也须重放",
+          "status": "pass",
+          "seconds": 0.06322
+        },
+        {
+          "id": "B1.05",
+          "test": "参数冲突不覆写",
+          "status": "pass",
+          "seconds": 0.03692
+        },
+        {
+          "id": "B1.06",
+          "test": "关闭连接重启",
+          "status": "pass",
+          "seconds": 0.03952
+        },
+        {
+          "id": "B1.07",
+          "test": "最终写账失败回滚",
+          "status": "pass",
+          "seconds": 0.0531
+        },
+        {
+          "id": "B1.08",
+          "test": "中途更新失败回滚",
+          "status": "pass",
+          "seconds": 0.05666
+        },
+        {
+          "id": "B1.09",
+          "test": "并发重复请求",
+          "status": "pass",
+          "seconds": 0.2789
+        },
+        {
+          "id": "B1.10",
+          "test": "并发争抢余额",
+          "status": "pass",
+          "seconds": 0.39467
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "question_sha256": "399326fa166a0f6067713a1a3188f1fbce06785849369f88f2f9a99c85e6043b",
+      "answer_sha256": "f8bcf52e66064fac1a8bd07986b354646b2073b828cc4b53d7349e2aca2675bb",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "B2.01",
+          "test": "空输入与负数",
+          "status": "pass",
+          "seconds": 0.00081
+        },
+        {
+          "id": "B2.02",
+          "test": "逐步补齐缺口",
+          "status": "pass",
+          "seconds": 0.00071
+        },
+        {
+          "id": "B2.03",
+          "test": "跨仓到达顺序",
+          "status": "pass",
+          "seconds": 0.00071
+        },
+        {
+          "id": "B2.04",
+          "test": "历史冲突重发",
+          "status": "pass",
+          "seconds": 0.00065
+        },
+        {
+          "id": "B2.05",
+          "test": "待处理区冲突",
+          "status": "pass",
+          "seconds": 0.00065
+        },
+        {
+          "id": "B2.06",
+          "test": "64和65边界",
+          "status": "pass",
+          "seconds": 0.00066
+        },
+        {
+          "id": "B2.07",
+          "test": "拒绝不回补",
+          "status": "pass",
+          "seconds": 0.00096
+        },
+        {
+          "id": "B2.08",
+          "test": "跨批重启与字符串键",
+          "status": "pass",
+          "seconds": 0.00078
+        },
+        {
+          "id": "B2.09",
+          "test": "深拷贝隔离",
+          "status": "pass",
+          "seconds": 0.00074
+        },
+        {
+          "id": "B2.10",
+          "test": "随机50批差分",
+          "status": "pass",
+          "seconds": 0.01579
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "question_sha256": "33c2f70535d4a4816b0a64f5d543d0fe59739b32b794aee54d4f0a12574d72bb",
+      "answer_sha256": "daa7fb2afd2575b60d5d2d7a79ed7238601bced2f47881b6056d1da938b44dd6",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "B3.01",
+          "test": "示例与用户余额",
+          "status": "pass",
+          "seconds": 0.001
+        },
+        {
+          "id": "B3.02",
+          "test": "开区间与整点释放",
+          "status": "pass",
+          "seconds": 0.00096
+        },
+        {
+          "id": "B3.03",
+          "test": "拒绝不扣任一层",
+          "status": "pass",
+          "seconds": 0.0009
+        },
+        {
+          "id": "B3.04",
+          "test": "两层释放时间取晚",
+          "status": "pass",
+          "seconds": 0.00086
+        },
+        {
+          "id": "B3.05",
+          "test": "同刻多笔到期",
+          "status": "pass",
+          "seconds": 0.00086
+        },
+        {
+          "id": "B3.06",
+          "test": "超限永不放行",
+          "status": "pass",
+          "seconds": 0.00087
+        },
+        {
+          "id": "B3.07",
+          "test": "大时间与大整数",
+          "status": "pass",
+          "seconds": 0.00085
+        },
+        {
+          "id": "B3.08",
+          "test": "一万步差分",
+          "status": "pass",
+          "seconds": 0.08185
+        },
+        {
+          "id": "B3.09",
+          "test": "突发后多用户回收",
+          "status": "pass",
+          "seconds": 0.00146
+        },
+        {
+          "id": "B3.10",
+          "test": "十万步持续拒绝及复杂度",
+          "status": "pass",
+          "seconds": 0.34529
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "question_sha256": "de3d9e72bc15a42525d907a90043d8f8f1ed929c09f1cfc2a9ec76b94d8b356a",
+      "answer_sha256": "dd0afe2a76b06379c6a4551b4146ef0ab7f99341e2fdf0f83802cd0e84528388",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "C1.01",
+          "test": "组首阻塞与全局顺序",
+          "status": "pass",
+          "seconds": 0.07894
+        },
+        {
+          "id": "C1.02",
+          "test": "租约等号重领和旧令牌",
+          "status": "pass",
+          "seconds": 0.04646
+        },
+        {
+          "id": "C1.03",
+          "test": "成功回执与拒绝重复",
+          "status": "pass",
+          "seconds": 0.05602
+        },
+        {
+          "id": "C1.04",
+          "test": "失败延迟与第三次失败",
+          "status": "pass",
+          "seconds": 0.08607
+        },
+        {
+          "id": "C1.05",
+          "test": "失联重开及第三次超时",
+          "status": "pass",
+          "seconds": 0.06386
+        },
+        {
+          "id": "C1.06",
+          "test": "批量清理不限领取数",
+          "status": "pass",
+          "seconds": 0.10343
+        },
+        {
+          "id": "C1.07",
+          "test": "不同连接同时抢领",
+          "status": "pass",
+          "seconds": 0.42587
+        },
+        {
+          "id": "C1.08",
+          "test": "竞争完成同一租约",
+          "status": "pass",
+          "seconds": 0.21855
+        },
+        {
+          "id": "C1.09",
+          "test": "声明与完成事务回滚",
+          "status": "pass",
+          "seconds": 0.05765
+        },
+        {
+          "id": "C1.10",
+          "test": "混合轨迹逐步核对",
+          "status": "pass",
+          "seconds": 1.93355
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "question_sha256": "c2f5f97cd6333547ba52f1dfac550b4ae17734ae3504b6b4f818f223b817f483",
+      "answer_sha256": "474d55d5f23f8e8f119d8a49462b308519a619a29f260c1d1c7a177aef77f5b5",
+      "passed": 0,
+      "total": 10,
+      "groups": [
+        {
+          "id": "C2.01",
+          "test": "首次加载及完成起算TTL",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00464
+        },
+        {
+          "id": "C2.02",
+          "test": "同键合并与异键并行",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a', 'b'], got []",
+          "seconds": 0.0029
+        },
+        {
+          "id": "C2.03",
+          "test": "零TTL合并",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00203
+        },
+        {
+          "id": "C2.04",
+          "test": "取消一个等待者",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00195
+        },
+        {
+          "id": "C2.05",
+          "test": "取消唯一等待者",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00198
+        },
+        {
+          "id": "C2.06",
+          "test": "异常共享后重试",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00205
+        },
+        {
+          "id": "C2.07",
+          "test": "加载自身取消",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00212
+        },
+        {
+          "id": "C2.08",
+          "test": "失效后旧结果晚到",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.0021
+        },
+        {
+          "id": "C2.09",
+          "test": "连续失效与旧异常",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00216
+        },
+        {
+          "id": "C2.10",
+          "test": "无人等待异常回收",
+          "status": "fail",
+          "error": "AssertionError: loader keys expected ['a'], got []",
+          "seconds": 0.00243
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "question_sha256": "0a77441c62f0b940c5ee9e8dfb33bbe51a72ba20568900c1f1ffe39346a20871",
+      "answer_sha256": "609f45dfc9dd5202b5e60bca23ba902158ac43f6acd92687f4bf39925ec34a88",
+      "passed": 10,
+      "total": 10,
+      "groups": [
+        {
+          "id": "C3.01",
+          "test": "空表及跨租户水位",
+          "status": "pass",
+          "seconds": 0.11791
+        },
+        {
+          "id": "C3.02",
+          "test": "删除与越界更新",
+          "status": "pass",
+          "seconds": 0.11701
+        },
+        {
+          "id": "C3.03",
+          "test": "时间边界与回填",
+          "status": "pass",
+          "seconds": 0.08061
+        },
+        {
+          "id": "C3.04",
+          "test": "混合排序同分同秒",
+          "status": "pass",
+          "seconds": 0.0876
+        },
+        {
+          "id": "C3.05",
+          "test": "极限整数与文本",
+          "status": "pass",
+          "seconds": 0.08806
+        },
+        {
+          "id": "C3.06",
+          "test": "游标查询绑定",
+          "status": "pass",
+          "seconds": 0.03971
+        },
+        {
+          "id": "C3.07",
+          "test": "写入后续翻快照",
+          "status": "pass",
+          "seconds": 0.09786
+        },
+        {
+          "id": "C3.08",
+          "test": "更换连接及页长",
+          "status": "pass",
+          "seconds": 0.67058
+        },
+        {
+          "id": "C3.09",
+          "test": "整页末尾与读取上限",
+          "status": "pass",
+          "seconds": 3.41177
+        },
+        {
+          "id": "C3.10",
+          "test": "1200条随机历史及增量",
+          "status": "pass",
+          "seconds": 10.95394
+        }
+      ]
+    }
+  ],
+  "completed": 90,
+  "passed": 75,
+  "fully_passed": 7
+}

@@ -1,0 +1,62 @@
+{
+  "A2": {
+    "positive_control_passes": 10,
+    "repro": {
+      "positive_control": [
+        [
+          1,
+          "Alice",
+          1,
+          100,
+          0,
+          100
+        ],
+        [
+          2,
+          "Bob",
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "submission": [
+        [
+          1,
+          "Alice",
+          1,
+          100,
+          0,
+          100
+        ],
+        [
+          2,
+          "Bob",
+          1,
+          100,
+          0,
+          100
+        ]
+      ]
+    }
+  },
+  "C2": {
+    "positive_control_passes": 10,
+    "repro": {
+      "positive_control": {
+        "returns": [
+          "value",
+          "value"
+        ],
+        "loader_calls": 1
+      },
+      "submission": {
+        "returns": [
+          "CancelledError",
+          "CancelledError"
+        ],
+        "loader_calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "01-A1.md": {
+    "prompt": "fad35545b09f017ceefd511aed5220a8c2860a64581b3a9e479d71bac76a36f2",
+    "reply": "ee3b5d4c32e1811a9f0df9f464d2e04d24d47cce8ba0ea49dd7b1f40a480b9ff"
+  },
+  "02-A2.md": {
+    "prompt": "71a13dac609cbca68ae5c2b08ebdaa0dfe98e38c18ae033faf098951dbd95fd8",
+    "reply": "75c2b6b74264367e5af89669f6338ad3b768a8bc8d90a2939865d3ed07d37365"
+  },
+  "03-A3.md": {
+    "prompt": "de12f608562640f896904d981dd058aad87160643a2ef659480d97777c4ca204",
+    "reply": "236cfc94c6fef52b13a166a045d540151b4275fe2d74d945b3a129513eaaa4f8"
+  },
+  "04-B1.md": {
+    "prompt": "0631bbb6b4077a14700dd105b0ed8c689c34135f29ac87f9ddd598d4eedfeaea",
+    "reply": "f1ac3e7b8462a05fc6ee34fe1c1e7703b1b1992b643f05bcbfffa2b4d252428b"
+  },
+  "05-B2.md": {
+    "prompt": "2aea7e51d49ac277ca6ba6ba77c238704d5639108404005027ecd4578ac606ad",
+    "reply": "c6641c9f7eecac96b78f03c96a1d36beaa87bbd6e9bfcc9039555ae2eab5df7b"
+  },
+  "06-B3.md": {
+    "prompt": "1bcc0a39de4ba3b349806a5b4bd3d76d134f41460d3aa6f71ef3ad8ad9c9ec2d",
+    "reply": "7b666088b1145f0ad59bdd85cb173491668f01d2f16de3ac3e77144156ec2e35"
+  },
+  "07-C1.md": {
+    "prompt": "83393f91b1fcc582849a2625090149ca78aec3ec1d54db02d06efa1eee50298b",
+    "reply": "86b19e1d860bcee83748e69378d275dcc9f1fd24615cea3fa0ef689b6eb31133"
+  },
+  "08-C2.md": {
+    "prompt": "1b6f4a2ba3d9f4ada808caa407ac407ee5736ce3b68b7061399dfcccecd8ccce",
+    "reply": "1b341eb93cc3dd087b7e8975438ef0ba98d7a3f8d5fd5d01e2de239cc0ae1af7"
+  },
+  "09-C3.md": {
+    "prompt": "10e03d0d0eab86a4741092dd8aef7992fb2bfe33e75bb552155534ad874bbc46",
+    "reply": "957a038db0d62d49353c4b6897fff12c2815f1f6bce3d5ef6323d977c79a60d6"
+  },
+  "10-ideas.md": {
+    "prompt": "9d97b053c1b354fb2b28da7d68a9e78be15220653f13ae166d5fa57fb146b24c",
+    "reply": "d4e7f68890831a31175e15e25e04c7022c995d72dcdc921eb12acb145911d669"
+  },
+  "11-story.md": {
+    "prompt": "2f1ac0b8aa9e0281730dc32eecd7b029644e9b9f7d7ce0d891ac32901deb52d5",
+    "reply": "2670a5574a0a5db197ed306af582a5e59c3f3f2b05b9978283bff35f5f4ed6e8"
+  },
+  "12-film1.md": {
+    "prompt": "7b2f16d401c956b29ab509028c1a6b71768ad215601f0e1678116ff053fb5ac4",
+    "reply": "75611c297a38220795bd7873df0666840f81ccb73bb8fc9c32745c3b768babc3"
+  },
+  "13-film2.md": {
+    "prompt": "3fa2eff4e9fce3fa6a73b09c623903dd723b7853cd96c29069a7c8e0618aadce",
+    "reply": "d3526ea970db48a157d586c350fb1782232e5bae0cfa072374b8215709dc45b0"
+  },
+  "14-film3.md": {
+    "prompt": "e3e62d5273737a0a83c409f9e56c0f7903022f5350e76bed1e7b5dca87164689",
+    "reply": "8bff33acaf47f8b2e4ecb13bc08ca9233dbc8cc36bdec7eba39ee73da7b93d7c"
+  }
+}
